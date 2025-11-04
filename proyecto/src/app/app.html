@@ -1,0 +1,27 @@
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<!-- * * * * * * * * * * * The content below * * * * * * * * * * * -->
+<!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * -->
+<!-- * * * * * * * * * * and can be replaced.  * * * * * * * * * * -->
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<!-- * * * * * * * * * Delete the template below * * * * * * * * * -->
+<!-- * * * * * * * to get started with your project! * * * * * * * -->
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+
+<section style="padding: 1rem; background: #f6f7f9; display: grid; gap: 1rem;">
+  <header>
+    <h1 style="margin:0; font-size: 1.25rem;">MHC-PMS · Patient Card (demo)</h1>
+    <nav style="margin-top:.25rem; font-size:.9rem;">
+      <a href="/patient-card">Abrir demo por ruta /patient-card</a>
+    </nav>
+  </header>
+
+  <mhc-patient-card
+    [patientId]="'P-00042'"
+    [readOnly]="false"
+    (openedEpisode)="onOpened($event)"
+    (saved)="onSaved($event)"
+    (error)="onError($event)"></mhc-patient-card>
+
+  <!-- Si navegas a /patient-card, el contenido de abajo se renderiza aquí -->
+  <router-outlet></router-outlet>
+</section>

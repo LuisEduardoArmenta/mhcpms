@@ -1,0 +1,67 @@
+<!-- app.component.html -->
+<!-- Vista principal que demuestra el uso de PatientCardComponent -->
+
+<div class="app-container">
+  <header class="app-header">
+    <h1>{{ title }}</h1>
+    <p>Sistema de Gestión de Pacientes</p>
+  </header>
+
+  <div class="controls">
+    <div class="control-section">
+      <h3>Pacientes:</h3>
+      <button (click)="changePatient('P-00042')" class="btn-control">
+        Ana García López
+      </button>
+      <button (click)="changePatient('P-00099')" class="btn-control">
+        Carlos Ruiz Martín
+      </button>
+      <button (click)="changePatient('P-00123')" class="btn-control">
+        María Fernández Silva
+      </button>
+    </div>
+
+    <div class="control-section">
+      <h3>Opciones:</h3>
+      <label>
+        <input 
+          type="checkbox" 
+          [checked]="!isReadOnly()" 
+          (change)="toggleReadOnly()"
+        />
+        Permitir edición
+      </label>
+      <label>
+        <input 
+          type="checkbox" 
+          [checked]="showRisk()" 
+          (change)="toggleRiskBadge()"
+        />
+        Mostrar nivel de riesgo
+      </label>
+    </div>
+  </div>
+
+  <main class="content">
+    <h2>Ficha del Paciente</h2>
+    
+    <mhc-patient-card 
+      [patientId]="selectedPatientId()" 
+      [readOnly]="isReadOnly()"
+      [showRiskBadge]="showRisk()"
+      (openedEpisode)="onOpened($event)"
+      (saved)="onSaved($event)"
+      (error)="onError($event)"
+    ></mhc-patient-card>
+  </main>
+
+  <footer class="app-footer">
+    <p>
+      <strong>Arquitectura:</strong> Component-Based Software Engineering (CBSE)
+    </p>
+    <p>
+      <strong>PROPORCIONA:</strong> openEpisode, savePatient, listEpisodes, reportPatientSummary | 
+      <strong>REQUIERE:</strong> patientData, patientManagement
+    </p>
+  </footer>
+</div>
